@@ -1,0 +1,27 @@
+FOTOS FÜR DIE STARTSEITE (index.html)
+
+Eigene Fotos unter genau diesen Namen hier ablegen. Sie erscheinen dann
+automatisch auf der Seite, am Code muss nichts geändert werden.
+Fehlt eine Datei, zeigt die Seite an dieser Stelle eine farbige Fotostelle.
+
+Datei                Motiv                                         Format
+panorama.jpg         Panorama der Plätze von der Terrasse aus      quer, mind. 2400 px breit
+                     (wird automatisch in sieben Bahnen geschnitten)
+plaetze.jpg          Die Plätze von der Terrasse, Nachmittagslicht  16:10, ca. 2000 x 1250
+terrasse.jpg         Terrasse mit Tischen, Blick auf die Plätze     4:5, ca. 1200 x 1500
+jugendtraining.jpg   Jugendtraining, Trainer und Kinder am Netz     4:5, ca. 1200 x 1500
+sommerfest.jpg       Sommerfest am Abend, Buffet und Terrasse       5:4, ca. 1500 x 1200
+bogen-1.jpg          Morgens: ein Platz wird abgezogen             4:3, ca. 1600 x 1200
+bogen-2.jpg          Detail: Ball auf der Grundlinie               3:2, ca. 1500 x 1000
+bogen-3.jpg          Doppel im Ballwechsel                         3:2, ca. 1500 x 1000
+bogen-4.jpg          Jugendtraining, Ballkorb am Netz              4:5, ca. 1200 x 1500
+bogen-5.jpg          Die Terrasse am Mittag                        3:2, ca. 1500 x 1000
+bogen-6.jpg          Detail: Schläger an der Bank am Platzrand     4:5, ca. 1200 x 1500
+bogen-7.jpg          Der Eingang an der Cosimastraße               3:2, ca. 1500 x 1000
+bogen-8.jpg          Die Plätze im Abendlicht, lange Schatten      21:9, ca. 2100 x 900
+
+Tipps: JPG mit ca. 80 % Qualität, jedes Bild möglichst unter 400 KB.
+Nur Fotos der eigenen Anlage verwenden. Bei erkennbaren Personen deren
+Einverständnis einholen, bei Kindern das der Eltern.
+Passt ein Foto inhaltlich nicht mehr zur Beschreibung, bitte den Alt-Text
+(alt="…") in index.html anpassen.
