@@ -2,14 +2,13 @@
 
 ## Startseite `index.html`
 
-Die Startseite ist **eine einzige Datei**: HTML, CSS, JavaScript und die Schriften
-(Source Serif 4 für Titel, Archivo für Text; SIL Open Font License) stecken direkt in `index.html`.
-Zum Ansehen im Browser öffnen. Extern braucht sie nur `img/logo.png`, die Favicons, den
-Aufnahmeantrag in `dokumente/` und, sobald vorhanden, die Fotos in `img/fotos/`.
+Die Startseite ist **eine einzige Datei**: HTML, CSS, JavaScript und die Schrift
+(Archivo, SIL Open Font License) stecken direkt in `index.html`. Zum Ansehen im Browser öffnen.
+Extern braucht sie nur `img/logo.png`, die Favicons, den Aufnahmeantrag in `dokumente/` und,
+sobald vorhanden, die Fotos in `img/fotos/`.
 
-Aufbau: bildfüllender Einstieg (Luftbild, Platzlinien zeichnen sich beim Laden), Auftakt,
-Der Club, Die Anlage, Mitgliedschaft, Tennis & Training, Vereinsleben, horizontale Galerie,
-Kontakt & Anfahrt, Fuß. Animationen entfallen bei „Bewegung reduzieren“.
+Gestaltung: neutral (Weiß, gebrochenes Weiß, Schwarz, Grau), eine Groteskschrift, große
+Fotoflächen. Die Farbe der Anlage kommt über die echten Fotos.
 
 - **Fotos:** siehe `img/fotos/LIESMICH.txt`. Datei mit dem richtigen Namen ablegen, fertig.
 - **Termine:** in `index.html` die Liste `TERMINE` im Skript am Ende der Datei. Nur kommende

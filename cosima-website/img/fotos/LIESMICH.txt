@@ -1,26 +1,25 @@
 FOTOS FÜR DIE STARTSEITE (index.html)
 
 Eigene Fotos unter genau diesen Namen hier ablegen. Sie erscheinen automatisch,
-am Code muss nichts geändert werden. Fehlt eine Datei, zeigt die Seite an dieser
-Stelle eine gestaltete Farbkomposition mit Beschriftung („Image 01 – …“).
+der Hinweis „Bildplatzhalter – …“ verschwindet dann von selbst.
 
-Nr  Datei             Motiv                                     Format
-01  hero.jpg          Luftaufnahme der Anlage (Drohne) oder     quer, mind. 2400 px breit
-                      Spieler auf dem Sandplatz, Abendlicht
-02  club.jpg          Spieler auf dem Sandplatz                 4:5 hoch
-03  anlage.jpg        Die Plätze und die Umgebung, weit         21:9 (mobil 4:3-Ausschnitt)
-04  detail.jpg        Detail: Ball auf der Linie                4:5 hoch
-05  training.jpg      Jugendtraining am Netz                    4:5 hoch
-06  terrasse.jpg      Clubterrasse mit Blick auf die Plätze     3:2 quer
-07  vereinsleben.jpg  Sommerfest / Abend auf der Terrasse       4:5 hoch
-08–15 galerie-1.jpg … galerie-8.jpg (Galerie „Ein Tag an der Cosimastraße“):
-      1 Platz wird abgezogen (4:5)   2 Ball auf der Grundlinie (3:2)
-      3 Doppel im Ballwechsel (3:4)  4 Terrasse am Mittag (16:10)
-      5 Schläger an der Bank (4:5)   6 Jugendtraining (3:2)
-      7 Eingang Cosimastraße (1:1)   8 Plätze im Abendlicht (21:9)
+Datei            Motiv                                         Format
+hero.jpg         Luftaufnahme der Anlage (Drohne)              quer, mind. 2400 px breit
+plaetze.jpg      Blick von der Terrasse über die Plätze        16:9
+spieler.jpg      Spieler auf dem Sandplatz                     4:5 hoch
+anlage.jpg       Plätze und Umgebung                           3:2
+terrasse.jpg     Clubterrasse                                  4:5 hoch
+training.jpg     Training auf dem Sandplatz                    21:9
+galerie-1.jpg    Ein Platz wird am Morgen abgezogen            4:5
+galerie-2.jpg    Doppel im Ballwechsel                         3:2
+galerie-3.jpg    Ball auf der Grundlinie                       4:5
+galerie-4.jpg    Die Terrasse am Mittag                        3:2
+galerie-5.jpg    Jugendtraining am Netz                        4:5
+galerie-6.jpg    Der Eingang an der Cosimastraße               3:2
+galerie-7.jpg    Schläger an der Bank am Platzrand             4:5
+galerie-8.jpg    Die Plätze im Abendlicht                      3:2
 
 Bildausschnitt verschieben: am <img> in index.html style="--pos:50% 30%" ergänzen.
-Beschriftungen ausblenden: in index.html  .slot__label{display:none}  ergänzen.
 JPG, ca. 80 % Qualität, möglichst unter 400 KB. Nur Fotos der eigenen Anlage.
 Bei erkennbaren Personen deren Einverständnis einholen, bei Kindern das der Eltern.
 Passt ein Foto nicht zur Beschreibung, bitte den Alt-Text (alt="…") anpassen.
