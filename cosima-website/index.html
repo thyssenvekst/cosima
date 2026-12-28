@@ -42,9 +42,11 @@
   --rand:clamp(20px,4vw,56px);
   --gap:clamp(16px,2vw,28px);
   --abschnitt:clamp(88px,10vw,160px);
+  --kopf:72px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--kopf) + 4px)}
+@media (min-width:1180px){:root{--kopf:88px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Eigener Mauszeiger: kleiner Tennisball, über Links ein Schläger. Nur bei Maus/Trackpad. */
 @media (pointer:fine){
@@ -96,9 +98,11 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
 /* ---------------- Kopf und Menü ---------------- */
 .kopf{position:fixed;inset:0 0 auto;z-index:60;color:var(--weiss);transition:background .35s,color .35s,box-shadow .35s}
 .kopf.hell,.menue-offen .kopf{background:var(--weiss);color:var(--schwarz);box-shadow:0 1px 0 var(--linie)}
-.kopf__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:1rem;letter-spacing:-.01em}
-.logo img{width:40px;height:40px;filter:invert(1);transition:filter .35s}
+.kopf__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--kopf)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.logo b{display:block;font-weight:600;font-size:1.125rem;line-height:1.15;letter-spacing:-.015em}
+.logo small{display:block;font-size:.8125rem;line-height:1.3;opacity:.75}
+.logo img{width:48px;height:48px;filter:invert(1);transition:filter .35s}
 .kopf.hell .logo img,.menue-offen .logo img{filter:none}
 .kopf__rechts{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);font-size:.9375rem}
 .menue-knopf{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:inherit;font:500 .9375rem/1 var(--sans);cursor:pointer}
@@ -107,10 +111,23 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
 .menue-knopf i::before{top:0}.menue-knopf i::after{top:6.5px}
 .menue-knopf[aria-expanded="true"] i::before{top:3.25px;transform:rotate(45deg)}
 .menue-knopf[aria-expanded="true"] i::after{top:3.25px;transform:rotate(-45deg)}
+@media (min-width:1180px){.logo img{width:68px;height:68px}.logo b{font-size:1.3125rem}.logo small{font-size:.875rem}}
 @media (max-width:640px){.kopf__rechts .kopf__mitglied{display:none}}
+.leiste{display:none}
+.kopf__buchen{text-decoration:none;font-weight:500}
+.kopf__buchen:hover{text-decoration:underline}
+@media (max-width:819px){.kopf__buchen{display:none}}
+@media (min-width:1180px){
+  .leiste{display:block;margin-left:auto}
+  .leiste ul{display:flex;gap:clamp(16px,1.7vw,30px);list-style:none;margin:0;padding:0}
+  .leiste a{display:block;padding:10px 0;font-size:.9375rem;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.7,0,.2,1)}
+  .leiste a:hover,.leiste a[aria-current]{background-size:100% 1px}
+  .kopf__rechts{padding-left:clamp(16px,2vw,32px);border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent)}
+  .js .menue-knopf{display:none}
+}
 
 /* Das Menü klappt wie eine Mappe unter der Kopfzeile auf */
-.mappe{position:fixed;inset:72px 0 auto;z-index:59;background:var(--weiss);color:var(--schwarz);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow:auto;
+.mappe{position:fixed;inset:var(--kopf) 0 auto;z-index:59;background:var(--weiss);color:var(--schwarz);max-height:calc(100vh - var(--kopf));max-height:calc(100dvh - var(--kopf));overflow:auto;
   clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
 .mappe.offen{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s}
 .mappe__in{padding-block:clamp(28px,4vw,56px) clamp(36px,5vw,72px);row-gap:40px}
@@ -138,7 +155,7 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
 /* ---------------- Einstieg ---------------- */
 .held{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1100px;color:var(--weiss);background:var(--flaeche-dunkel);overflow:hidden;display:flex;align-items:flex-end}
 .held .bild,.held .bild__flaeche{position:absolute;inset:0;aspect-ratio:auto;background:var(--flaeche-dunkel)}
-.held .bild__hinweis{position:absolute;right:var(--rand);top:88px;margin:0;padding:4px 8px;background:rgba(0,0,0,.45);color:#fff}
+.held .bild__hinweis{position:absolute;right:var(--rand);top:calc(var(--kopf) + 16px);margin:0;padding:4px 8px;background:rgba(0,0,0,.45);color:#fff}
 .held__abdunkeln{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0))}
 .held__inhalt{position:relative;padding-bottom:clamp(96px,8vw,120px);row-gap:28px;align-items:end}
 .held__ort{display:block;margin-bottom:16px;font-size:.9375rem;font-weight:500;opacity:.9}
@@ -148,6 +165,52 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
   .held__text{grid-column:1/9}
   .held__aktion{grid-column:9/-1;justify-content:flex-end}
 }
+/* Verlauf hinter der Kopfzeile, damit Logo und Menü auf hellen Fotos lesbar bleiben */
+.held::before{content:"";position:absolute;inset:0 0 auto;height:200px;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.18) 55%,transparent)}
+.held .bild__hinweis{z-index:2}
+
+/* Direkt zu: die wichtigsten Ziele gleich unter dem Einstieg */
+.direkt{border-bottom:1px solid var(--linie)}
+.direkt__liste{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:1fr}
+.direkt__liste>li{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 0;border-top:1px solid var(--linie)}
+.direkt__liste>li:first-child{border-top:0}
+.direkt__marke{font-size:.875rem;color:var(--grau)}
+.direkt h3{font-size:clamp(1.375rem,1.9vw,1.75rem);letter-spacing:-.02em}
+.direkt p{margin:0;color:var(--grau);font-size:.9375rem;line-height:1.5;max-width:24em}
+.direkt__links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;padding-top:10px}
+.direkt__links a{font-weight:500;text-decoration:none;font-size:.9375rem}
+.direkt__links a::after{content:" →";display:inline-block;margin-left:2px;transition:transform .3s cubic-bezier(.7,0,.2,1)}
+.direkt__links a[target]::after{content:" ↗"}
+.direkt__links a:hover{text-decoration:underline}
+.direkt__links a:hover::after{transform:translateX(3px)}
+.direkt li.ganz a::before{content:"";position:absolute;inset:0}
+.direkt li.ganz:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+@media (min-width:700px){.direkt__liste{grid-template-columns:1fr 1fr;column-gap:var(--gap)}.direkt__liste>li:nth-child(2){border-top:0}}
+@media (min-width:1100px){.direkt__liste{grid-template-columns:repeat(4,1fr);column-gap:0}.direkt__liste>li{border-top:0;padding:clamp(28px,3vw,44px) clamp(20px,2vw,32px) clamp(28px,3vw,40px);border-left:1px solid var(--linie);min-height:15rem}.direkt__liste>li:first-child{border-left:0;padding-left:0}}
+
+/* Schwarzes Brett */
+.brett{background:var(--papier)}
+.brett__kopf p{max-width:26em;margin:18px 0 0;color:var(--grau)}
+.aushaenge{list-style:none;margin:36px 0 0;padding:0}
+.aushaenge li{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 0;border-top:1px solid var(--linie)}
+.aushaenge li:last-child{border-bottom:1px solid var(--linie)}
+.aushaenge time{color:var(--grau);font-size:.9375rem}
+.aushaenge h3{font-size:1.25rem}
+.aushaenge p{margin:6px 0 0;white-space:pre-line;max-width:40em}
+.aushaenge .wichtig{display:inline-block;margin-right:10px;font-size:.875rem;font-weight:600;vertical-align:.12em}
+.aushaenge .wichtig::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:.12em}
+.brett__leer{margin:36px 0 0;padding:22px 0;border-block:1px solid var(--linie);color:var(--grau)}
+@media (min-width:900px){.brett__kopf{grid-column:1/5}.brett__inhalt{grid-column:5/-1}.aushaenge,.brett__leer{margin-top:0}.aushaenge li{grid-template-columns:11rem 1fr;gap:24px}}
+
+/* Partner */
+.partner__liste{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:var(--gap)}
+.partner__liste li{display:flex;flex-direction:column;gap:6px;min-height:11rem;padding:24px;border:1px solid var(--linie)}
+.partner__liste h3{font-size:1.25rem}
+.partner__liste p{margin:0;color:var(--grau);font-size:.9375rem}
+.partner__liste a{margin-top:auto;font-weight:500;font-size:.9375rem}
+.partner__liste .frei{border-style:dashed;background:transparent}
+@media (min-width:700px){.partner__liste{grid-template-columns:repeat(3,1fr)}}
+
 /* Doppelpfeil unten in der Mitte: führt zum nächsten Abschnitt */
 .runter{position:absolute;left:50%;bottom:clamp(18px,2.4vw,30px);z-index:2;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:48px;height:56px;color:var(--weiss);opacity:.85;transition:opacity .25s}
 .runter:hover{opacity:1}
@@ -226,6 +289,10 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
 .schritte li::before{content:counter(s);font-weight:500;color:var(--grau)}
 .schritte strong{display:block;font-weight:500}
 .schritte span>span{color:var(--grau)}
+.schritte .angaben{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;color:var(--schwarz);font-size:.9375rem}
+.schritte .angaben li{display:block;padding:0;border:0;counter-increment:none}
+.schritte .angaben li::before{content:"✓ ";color:var(--grau)}
+.schritte .angaben li:last-child{border:0}
 .mitglied__aktion{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 .beitraege{margin-top:56px}
 .beitraege h3{margin-bottom:4px}
@@ -337,23 +404,35 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
 
 <header class="kopf">
   <div class="w kopf__in">
-    <a class="logo" href="#inhalt"><img src="img/logo.png" alt="" width="40" height="40">Cosima Tennis Club</a>
+    <a class="logo" href="#inhalt"><img src="img/logo.png" alt="" width="68" height="68"><span><b>Cosima Tennis Club</b><small>München-Oberföhring</small></span></a>
+    <nav class="leiste" aria-label="Hauptmenü"><ul>
+      <li><a href="#aktuelles">Aktuelles</a></li>
+      <li><a href="#club">Club</a></li>
+      <li><a href="#anlage">Anlage</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#vereinsleben">Vereinsleben</a></li>
+      <li><a href="#partner">Partner</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
     <div class="kopf__rechts">
+      <a class="kopf__buchen" href="#direkt">Platz buchen</a>
       <a class="kopf__mitglied knopf" href="#mitgliedschaft">Mitglied werden</a>
       <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="mappe"><i aria-hidden="true"></i><span>Menü</span></button>
     </div>
   </div>
 </header>
-<nav id="mappe" class="mappe" aria-label="Hauptmenü">
+<nav id="mappe" class="mappe" aria-label="Menü">
   <div class="w g mappe__in">
     <div class="spalte mappe__haupt">
       <h2>Auf dieser Seite</h2>
       <ul>
+        <li><a href="#aktuelles">Schwarzes Brett</a></li>
         <li><a href="#club">Der Club</a></li>
         <li><a href="#anlage">Die Anlage</a></li>
         <li><a href="#mitgliedschaft">Mitgliedschaft</a></li>
         <li><a href="#training">Training</a></li>
         <li><a href="#vereinsleben">Vereinsleben</a></li>
+        <li><a href="#partner">Partner</a></li>
         <li><a href="#kontakt">Kontakt und Anfahrt</a></li>
       </ul>
     </div>
@@ -369,7 +448,7 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
       <h2>Mitglied werden</h2>
       <ul>
         <li><a href="dokumente/aufnahmeantrag-cosima-tennis-club.pdf" download><b>Aufnahmeantrag</b><small>PDF zum Ausdrucken</small></a></li>
-        <li><a href="mailto:vorstand@cosima-tennis.de"><b>E-Mail an den Vorstand</b><small>vorstand@cosima-tennis.de</small></a></li>
+        <li><a href="mailto:vorstand@cosima-tennis.de?subject=Mitgliedschaft%20im%20Cosima%20Tennis%20Club&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20gern%20Mitglied%20im%20Cosima%20Tennis%20Club%20werden%20und%20stelle%20mich%20kurz%20vor.%0A%0AName%3A%0ATelefonnummer%3A%0ASpielst%C3%A4rke%20/%20LK%3A%0AWas%20ich%20mir%20vom%20Verein%20w%C3%BCnsche%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A"><b>E-Mail an den Vorstand</b><small>vorstand@cosima-tennis.de</small></a></li>
         <li><a href="tel:+4917661639271"><b>Anrufen</b><small>0176 61639271</small></a></li>
       </ul>
     </div>
@@ -397,6 +476,53 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
       </div>
     </div>
     <a class="runter" href="#club" aria-label="Nach unten zum Club"><svg viewBox="0 0 26 34" aria-hidden="true"><path d="M2 3l11 11L24 3"/><path d="M2 17l11 11 11-11"/></svg></a>
+  </section>
+
+  <!-- Direkt zu -->
+  <section id="direkt" class="direkt" aria-labelledby="direkt-titel">
+    <h2 id="direkt-titel" class="vh">Direkt zu</h2>
+    <ul class="w direkt__liste">
+      <li>
+        <span class="direkt__marke">Plätze</span>
+        <h3>Platz buchen</h3>
+        <p>Im Sommer für Mitglieder, im Winter auch öffentlich, beides über eBuSy.</p>
+        <div class="direkt__links">
+          <a href="https://cosima-tennis.ebusy.de/" target="_blank" rel="noopener">Sommer<span class="vh"> – Platzbuchung für Mitglieder (neues Fenster)</span></a>
+          <a href="https://citennis.ebusy.de/" target="_blank" rel="noopener">Winter<span class="vh"> – öffentliche Platzbuchung (neues Fenster)</span></a>
+        </div>
+      </li>
+      <li class="ganz">
+        <span class="direkt__marke">Tennisschule</span>
+        <h3>Tennisschule Mazany</h3>
+        <p>Training direkt auf der Anlage. Kurse, Trainer und Preise auf der Website der Tennisschule.</p>
+        <div class="direkt__links"><a href="http://www.mazany-tennis.de" target="_blank" rel="noopener">mazany-tennis.de<span class="vh"> (neues Fenster)</span></a></div>
+      </li>
+      <li class="ganz">
+        <span class="direkt__marke">Clubgastronomie</span>
+        <h3>Ela Mama</h3>
+        <p>Essen und Getränke auf der Clubterrasse, mit Blick auf die Plätze.</p>
+        <div class="direkt__links"><a href="https://www.ela-mama.de/" target="_blank" rel="noopener">ela-mama.de<span class="vh"> (neues Fenster)</span></a></div>
+      </li>
+      <li class="ganz">
+        <span class="direkt__marke">Mitgliedschaft</span>
+        <h3>Mitglied werden</h3>
+        <p>Schreiben Sie dem Vorstand und stellen Sie sich kurz vor. Danach folgt der Aufnahmeantrag.</p>
+        <div class="direkt__links"><a href="#mitgliedschaft">So geht’s</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Schwarzes Brett: Inhalte kommen aus daten/brett.json (bearbeiten über brett-bearbeiten.html) -->
+  <section id="aktuelles" class="brett abschnitt" aria-labelledby="brett-titel">
+    <div class="w g">
+      <div class="brett__kopf">
+        <h2 id="brett-titel">Schwarzes Brett</h2>
+        <p>Aushänge des Vorstands: Neuigkeiten, Platzsperrungen und Hinweise für Mitglieder.</p>
+      </div>
+      <div class="brett__inhalt" id="brett" aria-live="polite">
+        <p class="brett__leer">Die Aushänge werden geladen …</p>
+      </div>
+    </div>
   </section>
 
   <!-- Auftakt -->
@@ -462,12 +588,14 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
         <h2 id="mitglied-titel">Mitglied werden</h2>
         <p>Im Eintrittsjahr zahlen Erwachsene einen Willkommensbeitrag von 190&nbsp;€. Das erste Kind oder Enkelkind eines Vollmitglieds spielt bis 18 Jahre beitragsfrei.</p>
         <ol class="schritte">
+          <li><span><strong>Kontakt aufnehmen</strong><span>Schreiben Sie dem Vorstand eine E-Mail an <a href="mailto:vorstand@cosima-tennis.de?subject=Mitgliedschaft%20im%20Cosima%20Tennis%20Club&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20gern%20Mitglied%20im%20Cosima%20Tennis%20Club%20werden%20und%20stelle%20mich%20kurz%20vor.%0A%0AName%3A%0ATelefonnummer%3A%0ASpielst%C3%A4rke%20/%20LK%3A%0AWas%20ich%20mir%20vom%20Verein%20w%C3%BCnsche%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">vorstand@cosima-tennis.de</a> und stellen Sie sich kurz vor. Bitte geben Sie unbedingt Ihre Telefonnummer an.</span>
+            <ul class="angaben"><li>Name</li><li>Telefonnummer</li><li>Spielstärke oder LK</li><li>Was Sie sich vom Verein wünschen</li></ul></span></li>
           <li><span><strong>Antrag herunterladen</strong><span>Den <a href="dokumente/aufnahmeantrag-cosima-tennis-club.pdf" download>Aufnahmeantrag als PDF</a> ausdrucken.</span></span></li>
           <li><span><strong>Ausfüllen und unterschreiben</strong><span>Antrag und SEPA-Lastschriftmandat vollständig ausfüllen. Bei Minderjährigen unterschreiben die Eltern.</span></span></li>
-          <li><span><strong>Kennenlernen</strong><span>Bei Fragen oder für ein persönliches Treffen schreiben Sie dem Vorstand: <a href="mailto:vorstand@cosima-tennis.de?subject=Mitgliedschaft">vorstand@cosima-tennis.de</a></span></span></li>
         </ol>
         <div class="mitglied__aktion">
-          <a class="knopf knopf--gross" href="dokumente/aufnahmeantrag-cosima-tennis-club.pdf" download>Aufnahmeantrag herunterladen</a>
+          <a class="knopf knopf--gross" href="mailto:vorstand@cosima-tennis.de?subject=Mitgliedschaft%20im%20Cosima%20Tennis%20Club&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20gern%20Mitglied%20im%20Cosima%20Tennis%20Club%20werden%20und%20stelle%20mich%20kurz%20vor.%0A%0AName%3A%0ATelefonnummer%3A%0ASpielst%C3%A4rke%20/%20LK%3A%0AWas%20ich%20mir%20vom%20Verein%20w%C3%BCnsche%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">E-Mail an den Vorstand</a>
+          <a class="textlink" href="dokumente/aufnahmeantrag-cosima-tennis-club.pdf" download>Aufnahmeantrag (PDF)</a>
           <a class="textlink" href="tel:+4917661639271">0176 61639271</a>
         </div>
       </div>
@@ -561,6 +689,20 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
   </section>
 
   <!-- Kontakt -->
+  <section id="partner" class="abschnitt" style="padding-top:0" aria-labelledby="partner-titel">
+    <div class="w">
+      <div class="g liste-kopf">
+        <h2 id="partner-titel">Partner</h2>
+        <p class="leise">Diese Unternehmen unterstützen den Cosima Tennis Club.</p>
+      </div>
+      <!-- PARTNER PFLEGEN: pro Partner ein <li> mit Name, einem Satz und Link. -->
+      <ul class="partner__liste">
+        <li><h3>fairway-it</h3><p>Unterstützung und Realisierung Web und IT.</p><a href="http://www.fairway-it.de" target="_blank" rel="noopener">fairway-it.de<span class="vh"> (neues Fenster)</span></a></li>
+        <li class="frei"><h3>Partner werden</h3><p>Sie möchten den Verein unterstützen? Der Vorstand freut sich über Ihre Nachricht.</p><a href="mailto:vorstand@cosima-tennis.de?subject=Partnerschaft%20mit%20dem%20Cosima%20Tennis%20Club">E-Mail an den Vorstand</a></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="kontakt" class="kontakt abschnitt" aria-labelledby="kontakt-titel">
     <div class="w g">
       <h2 id="kontakt-titel">Kontakt und Anfahrt</h2>
@@ -599,7 +741,7 @@ html:not(.js) .mappe .spalte{opacity:1;transform:none}
       <nav aria-labelledby="f1"><h3 id="f1">Club</h3><ul>
         <li><a href="#mitgliedschaft">Mitglied werden</a></li>
         <li><a href="dokumente/aufnahmeantrag-cosima-tennis-club.pdf" download>Aufnahmeantrag (PDF)</a></li>
-        <li><a href="partner.html">Partner werden</a></li>
+        <li><a href="#partner">Partner</a></li>
         <li><a href="mailto:vorstand@cosima-tennis.de">E-Mail an den Vorstand</a></li>
       </ul></nav>
       <nav aria-labelledby="f2"><h3 id="f2">Online</h3><ul>
@@ -647,6 +789,37 @@ const TERMINE = [
   mappe.addEventListener("click", function (e) { if (e.target.closest("a")) zu(); });
   document.querySelector(".schleier").addEventListener("click", function () { zu(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mappe.classList.contains("offen")) zu(true); });
+
+  /* Schwarzes Brett */
+  (function () {
+    var ziel = document.getElementById("brett");
+    function d(t) { var p = String(t || "").split("-"); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function mitLinks(p, text) {
+      String(text || "").split(/(https?:\/\/[^\s]+)/).forEach(function (teil, i) {
+        if (i % 2) { var a = el("a", "", teil.replace(/^https?:\/\//, "")); a.href = teil; a.target = "_blank"; a.rel = "noopener"; p.appendChild(a); }
+        else p.appendChild(document.createTextNode(teil));
+      });
+    }
+    function leer(t) { ziel.innerHTML = ""; ziel.appendChild(el("p", "brett__leer", t)); }
+    fetch("daten/brett.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (daten) {
+      var heute = new Date(); heute.setHours(0, 0, 0, 0);
+      var liste = (daten.aushaenge || []).filter(function (a) { return a.titel && (!a.bis || d(a.bis) >= heute); })
+        .sort(function (a, b) { return (b.wichtig ? 1 : 0) - (a.wichtig ? 1 : 0) || d(b.datum) - d(a.datum); });
+      if (!liste.length) return leer("Gerade hängt nichts aus.");
+      var ul = el("ul", "aushaenge");
+      liste.forEach(function (a) {
+        var li = el("li"), t = el("time", "", d(a.datum).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }));
+        t.dateTime = a.datum; li.appendChild(t);
+        var box = el("div"), h = el("h3");
+        if (a.wichtig) h.appendChild(el("span", "wichtig", "Wichtig"));
+        h.appendChild(document.createTextNode(a.titel)); box.appendChild(h);
+        if (a.text) { var p = el("p"); mitLinks(p, a.text); box.appendChild(p); }
+        li.appendChild(box); ul.appendChild(li);
+      });
+      ziel.innerHTML = ""; ziel.appendChild(ul);
+    }).catch(function () { leer("Die Aushänge konnten gerade nicht geladen werden."); });
+  })();
 
   /* Galerie */
   var spur = document.querySelector(".spur");

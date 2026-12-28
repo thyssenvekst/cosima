@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Schwarzes Brett bearbeiten – Cosima Tennis Club</title>
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--weiss:#fff;--papier:#f4f3ef;--schwarz:#111;--grau:#5d5d59;--linie:#dcdad4;--rot:#a3261b;--gruen:#1f6a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--schwarz);font:400 1rem/1.55 "Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{width:min(100% - 40px,46rem);margin-inline:auto}
+header{background:var(--weiss);border-bottom:1px solid var(--linie)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-weight:600}
+.logo img{width:44px;height:44px}
+h1{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:48px 0 8px}
+h2{font-size:1.125rem;font-weight:600;margin:0 0 16px}
+p{margin:0 0 1em}
+.leise{color:var(--grau)}
+a{color:inherit;text-underline-offset:.2em}
+.karte{background:var(--weiss);border:1px solid var(--linie);padding:clamp(20px,4vw,32px);margin:24px 0}
+label{display:block;font-weight:500;margin:0 0 6px}
+.feld{margin:0 0 18px}
+.feld small{display:block;color:var(--grau);font-size:.875rem;margin-top:4px}
+input[type=text],input[type=password],input[type=date],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #bdbab2;background:var(--weiss);color:inherit;border-radius:0}
+textarea{min-height:9rem;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--schwarz);outline-offset:2px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.haken{display:flex;align-items:center;gap:10px;font-weight:400}
+.haken input{width:18px;height:18px}
+button{font:500 1rem/1 inherit;font-family:inherit;cursor:pointer;min-height:44px;padding:0 18px;border:1px solid var(--schwarz);background:var(--schwarz);color:var(--weiss)}
+button.leicht{background:transparent;color:var(--schwarz)}
+button.klein{min-height:36px;padding:0 12px;font-size:.875rem}
+button:disabled{opacity:.45;cursor:default}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meldung{padding:12px 14px;border-left:3px solid var(--schwarz);background:var(--weiss);margin:16px 0}
+.meldung.fehler{border-color:var(--rot);color:var(--rot)}
+.meldung.ok{border-color:var(--gruen);color:var(--gruen)}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-top:1px solid var(--linie)}
+.liste li:last-child{border-bottom:1px solid var(--linie)}
+.liste time,.liste .info{color:var(--grau);font-size:.875rem}
+.liste b{display:block;font-weight:600}
+.liste .text{white-space:pre-line;margin:4px 0 0;font-size:.9375rem}
+.liste .abgelaufen{opacity:.55}
+.liste .aktion{display:flex;flex-direction:column;gap:6px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:500}
+ol{padding-left:1.2em}
+ol li{margin-bottom:6px}
+[hidden]{display:none!important}
+@media (max-width:560px){.zwei{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="index.html"><img src="img/logo.png" alt="" width="44" height="44">Cosima Tennis Club</a>
+  <a href="index.html#aktuelles">Zur Website</a>
+</div></header>
+
+<main class="w">
+  <h1>Schwarzes Brett bearbeiten</h1>
+  <p class="leise">Aushänge schreiben, ändern oder abnehmen. Nach dem Veröffentlichen erscheinen sie nach etwa einer Minute auf der Website.</p>
+
+  <div id="meldung" role="status" aria-live="polite"></div>
+
+  <!-- Anmelden -->
+  <section class="karte" id="anmelden" aria-labelledby="anmelden-titel">
+    <h2 id="anmelden-titel">Anmelden</h2>
+    <form id="anmelde-form">
+      <div class="feld">
+        <label for="schluessel">Zugangsschlüssel</label>
+        <input id="schluessel" type="password" autocomplete="off" spellcheck="false" required>
+        <small>Der Schlüssel wird nur in diesem Browser gespeichert und direkt an GitHub geschickt.</small>
+      </div>
+      <div class="feld"><label class="haken"><input id="merken" type="checkbox"> Auf diesem Gerät angemeldet bleiben</label></div>
+      <button type="submit">Anmelden</button>
+    </form>
+    <details>
+      <summary>Wie bekomme ich einen Zugangsschlüssel?</summary>
+      <ol>
+        <li>Auf github.com mit dem Konto anmelden, dem die Website gehört.</li>
+        <li>Einstellungen → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+        <li>Bei „Repository access“ nur das Repository der Website auswählen.</li>
+        <li>Bei „Permissions“ → „Contents“ auf <b>Read and write</b> stellen. Sonst nichts.</li>
+        <li>Token erzeugen, kopieren und hier einfügen. Läuft er ab, einfach einen neuen erstellen.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Bearbeiten -->
+  <div id="bereich" hidden>
+    <section class="karte" aria-labelledby="neu-titel">
+      <h2 id="neu-titel">Neuer Aushang</h2>
+      <form id="form">
+        <div class="feld"><label for="titel">Überschrift</label><input id="titel" type="text" maxlength="120" required></div>
+        <div class="feld"><label for="text">Text</label><textarea id="text" maxlength="2000"></textarea><small>Links wie https://… werden auf der Website anklickbar.</small></div>
+        <div class="zwei">
+          <div class="feld"><label for="datum">Datum</label><input id="datum" type="date" required></div>
+          <div class="feld"><label for="bis">Anzeigen bis <span class="leise">(freiwillig)</span></label><input id="bis" type="date"><small>Danach wird der Aushang automatisch ausgeblendet.</small></div>
+        </div>
+        <div class="feld"><label class="haken"><input id="wichtig" type="checkbox"> Als wichtig markieren (steht dann oben)</label></div>
+        <div class="reihe">
+          <button type="submit" id="speichern">Aushang hinzufügen</button>
+          <button type="button" class="leicht" id="abbrechen" hidden>Bearbeiten abbrechen</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="karte" aria-labelledby="liste-titel">
+      <h2 id="liste-titel">Aushänge</h2>
+      <ul class="liste" id="liste"></ul>
+      <p class="leise" id="leer" hidden>Noch keine Aushänge.</p>
+      <div class="reihe" style="margin-top:20px">
+        <button type="button" id="veroeffentlichen" disabled>Veröffentlichen</button>
+        <span class="leise" id="stand">Keine ungespeicherten Änderungen.</span>
+      </div>
+    </section>
+
+    <p><button type="button" class="leicht klein" id="abmelden">Abmelden</button></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  /* Wo die Daten liegen. Nur ändern, wenn das Repository umzieht. */
+  var REPO = "thyssenvekst/cosima", ZWEIG = "main", PFAD = "cosima-website/daten/brett.json";
+  var API = "https://api.github.com/repos/" + REPO + "/contents/" + PFAD;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var schluessel = null, sha = null, aushaenge = [], geaendert = false, bearbeite = -1;
+
+  function melden(text, art) { var m = $("meldung"); m.innerHTML = ""; if (!text) return; var d = document.createElement("div"); d.className = "meldung " + (art || ""); d.textContent = text; m.appendChild(d); }
+  function heute() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function datum(t) { if (!t) return ""; var p = t.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }); }
+  function zuBase64(text) { var b = new TextEncoder().encode(text), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function ausBase64(b64) { var s = atob(b64.replace(/\s/g, "")), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
+  function kopf() { return { "Authorization": "Bearer " + schluessel, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }; }
+  function fehlertext(status) {
+    if (status === 401) return "Der Zugangsschlüssel ist ungültig oder abgelaufen.";
+    if (status === 403) return "Der Zugangsschlüssel darf dieses Repository nicht ändern. Bitte „Contents: Read and write“ prüfen.";
+    if (status === 404) return "Repository nicht gefunden oder kein Zugriff mit diesem Schlüssel.";
+    if (status === 409 || status === 422) return "Jemand hat das Brett inzwischen geändert. Die Seite lädt den neuen Stand, bitte die Änderung dann noch einmal machen.";
+    return "GitHub hat mit Fehler " + status + " geantwortet. Bitte später noch einmal versuchen.";
+  }
+  function markiere(neu) { geaendert = neu; $("veroeffentlichen").disabled = !neu; $("stand").textContent = neu ? "Ungespeicherte Änderungen – zum Übernehmen „Veröffentlichen“ drücken." : "Keine ungespeicherten Änderungen."; }
+
+  function zeichnen() {
+    var ul = $("liste"); ul.innerHTML = "";
+    $("leer").hidden = aushaenge.length > 0;
+    var h = heute();
+    aushaenge.forEach(function (a, i) {
+      var li = document.createElement("li"), links = document.createElement("div"), rechts = document.createElement("div");
+      if (a.bis && a.bis < h) li.className = "abgelaufen";
+      var t = document.createElement("time"); t.textContent = datum(a.datum) + (a.wichtig ? " · wichtig" : ""); links.appendChild(t);
+      var b = document.createElement("b"); b.textContent = a.titel; links.appendChild(b);
+      if (a.text) { var p = document.createElement("p"); p.className = "text"; p.textContent = a.text; links.appendChild(p); }
+      if (a.bis) { var s = document.createElement("span"); s.className = "info"; s.textContent = (a.bis < h ? "Abgelaufen am " : "Sichtbar bis ") + datum(a.bis); links.appendChild(s); }
+      rechts.className = "aktion";
+      var e = document.createElement("button"); e.type = "button"; e.className = "leicht klein"; e.textContent = "Bearbeiten"; e.setAttribute("aria-label", "„" + a.titel + "“ bearbeiten");
+      e.onclick = function () { bearbeiten(i); };
+      var x = document.createElement("button"); x.type = "button"; x.className = "leicht klein"; x.textContent = "Abnehmen"; x.setAttribute("aria-label", "„" + a.titel + "“ abnehmen");
+      x.onclick = function () { if (confirm("Aushang „" + a.titel + "“ abnehmen?")) { aushaenge.splice(i, 1); zuruecksetzen(); zeichnen(); markiere(true); } };
+      rechts.appendChild(e); rechts.appendChild(x);
+      li.appendChild(links); li.appendChild(rechts); ul.appendChild(li);
+    });
+  }
+  function zuruecksetzen() { bearbeite = -1; $("form").reset(); $("datum").value = heute(); $("speichern").textContent = "Aushang hinzufügen"; $("abbrechen").hidden = true; $("neu-titel").textContent = "Neuer Aushang"; }
+  function bearbeiten(i) {
+    var a = aushaenge[i]; bearbeite = i;
+    $("titel").value = a.titel || ""; $("text").value = a.text || ""; $("datum").value = a.datum || heute(); $("bis").value = a.bis || ""; $("wichtig").checked = !!a.wichtig;
+    $("speichern").textContent = "Änderung übernehmen"; $("abbrechen").hidden = false; $("neu-titel").textContent = "Aushang bearbeiten";
+    $("titel").focus(); $("titel").scrollIntoView({ block: "center" });
+  }
+
+  function laden() {
+    melden("Aushänge werden geladen …");
+    return fetch(API + "?ref=" + ZWEIG + "&t=" + Date.now(), { headers: kopf(), cache: "no-store" }).then(function (r) {
+      if (r.status === 404) { sha = null; aushaenge = []; return; }
+      if (!r.ok) throw r.status;
+      return r.json().then(function (j) { sha = j.sha; var d = JSON.parse(ausBase64(j.content)); aushaenge = Array.isArray(d.aushaenge) ? d.aushaenge : []; });
+    }).then(function () {
+      $("anmelden").hidden = true; $("bereich").hidden = false; zuruecksetzen(); zeichnen(); markiere(false); melden("");
+    });
+  }
+
+  function veroeffentlichen() {
+    var knopf = $("veroeffentlichen"); knopf.disabled = true; melden("Wird veröffentlicht …");
+    aushaenge.sort(function (a, b) { return (b.datum || "").localeCompare(a.datum || ""); });
+    var inhalt = JSON.stringify({ aushaenge: aushaenge }, null, 2) + "\n";
+    var body = { message: "Schwarzes Brett aktualisiert", content: zuBase64(inhalt), branch: ZWEIG };
+    if (sha) body.sha = sha;
+    fetch(API, { method: "PUT", headers: kopf(), body: JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (j) {
+      sha = j.content && j.content.sha; zeichnen(); markiere(false);
+      melden("Veröffentlicht. In etwa einer Minute ist der Stand auf der Website zu sehen.", "ok");
+    }).catch(function (s) {
+      knopf.disabled = false;
+      melden(typeof s === "number" ? fehlertext(s) : "Keine Verbindung zu GitHub. Bitte Internetverbindung prüfen.", "fehler");
+      if (s === 409 || s === 422) laden().catch(function () {});
+    });
+  }
+
+  $("anmelde-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    schluessel = $("schluessel").value.trim();
+    laden().then(function () {
+      try { ($("merken").checked ? localStorage : sessionStorage).setItem("brett-schluessel", schluessel); } catch (x) {}
+      $("schluessel").value = "";
+    }).catch(function (s) { schluessel = null; melden(typeof s === "number" ? fehlertext(s) : "Keine Verbindung zu GitHub.", "fehler"); });
+  });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = { datum: $("datum").value, titel: $("titel").value.trim(), text: $("text").value.trim(), bis: $("bis").value, wichtig: $("wichtig").checked };
+    if (!a.titel) return;
+    if (bearbeite >= 0) aushaenge[bearbeite] = a; else aushaenge.unshift(a);
+    zuruecksetzen(); zeichnen(); markiere(true);
+    melden("Gespeichert, aber noch nicht veröffentlicht.");
+  });
+  $("abbrechen").onclick = zuruecksetzen;
+  $("veroeffentlichen").onclick = veroeffentlichen;
+  $("abmelden").onclick = function () {
+    if (geaendert && !confirm("Es gibt unveröffentlichte Änderungen. Trotzdem abmelden?")) return;
+    try { localStorage.removeItem("brett-schluessel"); sessionStorage.removeItem("brett-schluessel"); } catch (x) {}
+    location.reload();
+  };
+  window.addEventListener("beforeunload", function (e) { if (geaendert) { e.preventDefault(); e.returnValue = ""; } });
+
+  try { schluessel = localStorage.getItem("brett-schluessel") || sessionStorage.getItem("brett-schluessel"); } catch (x) {}
+  if (schluessel) laden().catch(function (s) { schluessel = null; melden(typeof s === "number" ? fehlertext(s) : "Keine Verbindung zu GitHub.", "fehler"); });
+})();
+</script>
+</body>
+</html>

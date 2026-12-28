@@ -98,3 +98,17 @@ ausgefüllt werden.
 - [ ] Termine für die Saison 2027 eintragen
 - [ ] Partnerleistungen festlegen, Partnerlogos einholen
 - [ ] Eigene Fotos aufnehmen (Einverständnis abgebildeter Personen, bei Kindern der Eltern)
+
+## Schwarzes Brett
+
+Die Aushänge auf der Startseite stehen in `daten/brett.json`. Der Vorstand pflegt sie über
+`brett-bearbeiten.html` (z. B. https://thyssenvekst.github.io/cosima/cosima-website/brett-bearbeiten.html):
+
+1. Einmalig auf github.com einen *Fine-grained Personal Access Token* anlegen: nur dieses
+   Repository, Berechtigung „Contents: Read and write“, sonst nichts.
+2. Auf der Bearbeitungsseite mit diesem Schlüssel anmelden, Aushang schreiben, „Veröffentlichen“.
+3. Die Seite speichert dabei `daten/brett.json` im Branch `main`; GitHub Pages zeigt den neuen
+   Stand nach etwa einer Minute.
+
+Felder je Aushang: `datum`, `titel`, `text`, `bis` (optional, danach ausgeblendet), `wichtig` (steht oben).
+Die Datei lässt sich auch direkt auf github.com bearbeiten.
