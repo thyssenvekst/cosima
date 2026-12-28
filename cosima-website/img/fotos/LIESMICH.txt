@@ -1,7 +1,12 @@
 FOTOS FÜR DIE STARTSEITE (index.html)
 
-Eigene Fotos unter genau diesen Namen hier ablegen. Sie erscheinen automatisch,
-der Hinweis „Bildplatzhalter – …“ verschwindet dann von selbst.
+DERZEIT LIEGEN HIER BEISPIELFOTOS VON UNSPLASH (unsplash.com, Unsplash-Lizenz:
+kostenlose Nutzung, auch kommerziell, keine Namensnennung nötig). Sie zeigen NICHT
+die Anlage des Cosima Tennis Clubs und sind nur für den Entwurf gedacht.
+
+Eigene Fotos einfach unter genau denselben Namen darüberspeichern. Sind alle
+ersetzt, in index.html die Zeile unter dem Kommentar „Beispielfotos: Hinweis bleibt
+sichtbar“ löschen; dann verschwinden die Hinweise „Beispielfoto (Unsplash) · …“.
 
 Datei            Motiv                                         Format
 hero.jpg         Luftaufnahme der Anlage (Drohne)              quer, mind. 2400 px breit
