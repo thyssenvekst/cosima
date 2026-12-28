@@ -1,16 +1,15 @@
 # Website Cosima Tennis Club e.V. – Entwurf
 
-## Startseite `index.html` (Konzept „Sieben Bahnen“)
+## Startseite `index.html`
 
 Die Startseite ist **eine einzige Datei**: HTML, CSS, JavaScript und die Schriften
-(Archivo und Source Serif 4, SIL Open Font License) stecken direkt in `index.html`.
-Zum Ansehen einfach im Browser öffnen. Sie braucht nur noch `img/logo.png`, die Favicons,
-den Aufnahmeantrag in `dokumente/` und, sobald vorhanden, die Fotos in `img/fotos/`.
+(Source Serif 4 für Titel, Archivo für Text; SIL Open Font License) stecken direkt in `index.html`.
+Zum Ansehen im Browser öffnen. Extern braucht sie nur `img/logo.png`, die Favicons, den
+Aufnahmeantrag in `dokumente/` und, sobald vorhanden, die Fotos in `img/fotos/`.
 
-Gestaltungsidee: Die sieben Sandplätze sind das Ordnungsprinzip. Die Seite steht auf einem
-Raster aus sieben Spalten, der Einstieg zeigt ein Panorama der Anlage in sieben Bahnen.
-Kapitel: Ankunft, Der Club, Die Anlage, Mitgliedschaft, Tennis & Training, Vereinsleben,
-Einblicke, Kontakt & Anfahrt.
+Aufbau: bildfüllender Einstieg (Luftbild, Platzlinien zeichnen sich beim Laden), Auftakt,
+Der Club, Die Anlage, Mitgliedschaft, Tennis & Training, Vereinsleben, horizontale Galerie,
+Kontakt & Anfahrt, Fuß. Animationen entfallen bei „Bewegung reduzieren“.
 
 - **Fotos:** siehe `img/fotos/LIESMICH.txt`. Datei mit dem richtigen Namen ablegen, fertig.
 - **Termine:** in `index.html` die Liste `TERMINE` im Skript am Ende der Datei. Nur kommende
