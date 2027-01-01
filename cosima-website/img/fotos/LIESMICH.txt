@@ -1,12 +1,12 @@
-FOTOS FÜR DIE STARTSEITE (index.html)
+FOTOS FÜR DIE WEBSITE
 
 DERZEIT LIEGEN HIER BEISPIELFOTOS VON UNSPLASH (unsplash.com, Unsplash-Lizenz:
 kostenlose Nutzung, auch kommerziell, keine Namensnennung nötig). Sie zeigen NICHT
 die Anlage des Cosima Tennis Clubs und sind nur für den Entwurf gedacht.
 
 Eigene Fotos einfach unter genau denselben Namen darüberspeichern. Sind alle
-ersetzt, in index.html die Zeile unter dem Kommentar „Beispielfotos: Hinweis bleibt
-sichtbar“ löschen; dann verschwinden die Hinweise „Beispielfoto (Unsplash) · …“.
+ersetzt, in werkzeug/vorlage.html die Zeile unter dem Kommentar „Beispielfotos: Hinweis bleibt
+sichtbar“ löschen und neu bauen; dann verschwinden die Hinweise „Beispielfoto (Unsplash) · …“.
 
 Datei            Motiv                                         Format
 hero.jpg         Luftaufnahme der Anlage (Drohne)              quer, mind. 2400 px breit
@@ -24,7 +24,7 @@ galerie-6.jpg    Der Eingang an der Cosimastraße               3:2
 galerie-7.jpg    Schläger an der Bank am Platzrand             4:5
 galerie-8.jpg    Die Plätze im Abendlicht                      3:2
 
-Bildausschnitt verschieben: am <img> in index.html style="--pos:50% 30%" ergänzen.
+Bildausschnitt verschieben: am <img> in werkzeug/vorlage.html style="--pos:50% 30%" ergänzen.
 JPG, ca. 80 % Qualität, möglichst unter 400 KB. Nur Fotos der eigenen Anlage.
 Bei erkennbaren Personen deren Einverständnis einholen, bei Kindern das der Eltern.
 Passt ein Foto nicht zur Beschreibung, bitte den Alt-Text (alt="…") anpassen.
