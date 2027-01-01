@@ -44,7 +44,7 @@ css += '''
 .weiter a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-block:clamp(40px,5vw,80px);text-decoration:none}
 .weiter small{display:block;width:100%;font-size:.9375rem;color:var(--grau)}
 .weiter b{font-weight:500;font-size:clamp(1.75rem,3.4vw,3rem);letter-spacing:-.025em;line-height:1.1}
-.weiter span{font-size:clamp(1.5rem,3vw,2.5rem);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.weiter span{font-size:clamp(1.5rem,3vw,2.5rem);width:1em;height:1em;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .weiter a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 .weiter a:hover span{transform:translateX(8px)}
 
@@ -55,7 +55,7 @@ css += '''
 .ueberblick a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;padding:24px 0;text-decoration:none}
 .ueberblick b{font-weight:500;font-size:clamp(1.375rem,2.4vw,2rem);letter-spacing:-.02em;line-height:1.15}
 .ueberblick small{grid-column:1;color:var(--grau);font-size:.9375rem}
-.ueberblick i{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;font-size:1.5rem;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.ueberblick i{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;font-size:1.5rem;width:1em;height:1em;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .ueberblick a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 .ueberblick a:hover i{transform:translateX(6px)}
 @media (min-width:900px){.ueberblick a{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto}.ueberblick small{grid-column:2}.ueberblick i{grid-column:3}}
@@ -139,7 +139,7 @@ def seitenkopf(titel, lead, tid, pfad=None):
             f'    <h1 id="{tid}">{titel}</h1>\n' + (f'    <p>{lead}</p>\n' if lead else '') + '  </div></div>\n')
 
 def weiter(datei, name):
-    return f'  <nav class="weiter" aria-label="Nächste Seite"><div class="w"><a href="{datei}"><small>Weiter</small><b>{name}</b><span aria-hidden="true">→</span></a></div></nav>\n'
+    return f'  <nav class="weiter" aria-label="Nächste Seite"><div class="w"><a href="{datei}"><small>Weiter</small><b>{name}</b><span class="pfeil" aria-hidden="true"></span></a></div></nav>\n'
 
 def sec(anfang):
     i = src.index(anfang); j = src.index('\n  </section>', i) + len('\n  </section>'); return links(src[i:j]) + '\n'
@@ -167,12 +167,12 @@ ueberblick = '''  <section class="ueberblick abschnitt" style="padding-top:0" ar
         <p class="leise">Anlage, Mitgliedschaft, Training und Vereinsleben, jeweils auf einer eigenen Seite.</p>
       </div>
       <ul>
-        <li><a href="anlage.html"><b>Die Anlage</b><small>Sieben Sandplätze, die Clubterrasse und Fotos</small><i aria-hidden="true">→</i></a></li>
-        <li><a href="mitgliedschaft.html"><b>Mitgliedschaft</b><small>In drei Schritten zur Mitgliedschaft, alle Jahresbeiträge</small><i aria-hidden="true">→</i></a></li>
-        <li><a href="training.html"><b>Training</b><small>Tennisschule Mazany und Anmeldung über Sportision</small><i aria-hidden="true">→</i></a></li>
-        <li><a href="vereinsleben.html"><b>Vereinsleben</b><small>Feste, Turnier, Kindercamps und Termine</small><i aria-hidden="true">→</i></a></li>
-        <li><a href="partner.html"><b>Partner</b><small>Unternehmen, die den Verein unterstützen</small><i aria-hidden="true">→</i></a></li>
-        <li><a href="kontakt.html"><b>Kontakt und Anfahrt</b><small>Adresse, Tram und Bus, Karte</small><i aria-hidden="true">→</i></a></li>
+        <li><a href="anlage.html"><b>Die Anlage</b><small>Sieben Sandplätze, die Clubterrasse und Fotos</small><i class="pfeil" aria-hidden="true"></i></a></li>
+        <li><a href="mitgliedschaft.html"><b>Mitgliedschaft</b><small>In drei Schritten zur Mitgliedschaft, alle Jahresbeiträge</small><i class="pfeil" aria-hidden="true"></i></a></li>
+        <li><a href="training.html"><b>Training</b><small>Tennisschule Mazany und Anmeldung über Sportision</small><i class="pfeil" aria-hidden="true"></i></a></li>
+        <li><a href="vereinsleben.html"><b>Vereinsleben</b><small>Feste, Turnier, Kindercamps und Termine</small><i class="pfeil" aria-hidden="true"></i></a></li>
+        <li><a href="partner.html"><b>Partner</b><small>Unternehmen, die den Verein unterstützen</small><i class="pfeil" aria-hidden="true"></i></a></li>
+        <li><a href="kontakt.html"><b>Kontakt und Anfahrt</b><small>Adresse, Tram und Bus, Karte</small><i class="pfeil" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </section>
